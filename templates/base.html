@@ -109,7 +109,9 @@
         {% if not favicon %}{% set favicon = "favicon.ico" %}{% endif %}
         <link rel="icon" href="{% if favicon is starting_with(pat='http') %}{{ favicon }}{% else %}{{ get_url(path=favicon) }}{% endif %}">
         {% block extra_head %}{% endblock extra_head %}
-
+	
+	<!-- Custom link style -->
+	<link rel="stylesheet" href="{{ get_url(path='css/custom.css') }}">
     </head>
     <body>
         <a class="skip-link" href="#main">{{ <i18n.t key="skip_to_content" fallback="Skip to content" lang={current_lang} /> }}</a>
